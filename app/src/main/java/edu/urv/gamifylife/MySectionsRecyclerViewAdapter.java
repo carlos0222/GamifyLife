@@ -4,15 +4,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import android.widget.ImageView;
+import android.widget.TextView;
 
-import edu.urv.gamifylife.model.ModSection;
 import edu.urv.gamifylife.databinding.SectionItemBinding;
+import edu.urv.gamifylife.model.ModSection;
 
 import java.util.List;
 
-public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectionsRecyclerViewAdapter.ViewHolder> {
+public class MySectionsRecyclerViewAdapter
+        extends RecyclerView.Adapter<MySectionsRecyclerViewAdapter.ViewHolder> {
 
     private final List<ModSection> mValues;
 
@@ -23,8 +24,10 @@ public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectio
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
 
-        return new ViewHolder(SectionItemBinding.inflate(
-                LayoutInflater.from(parent.getContext()), parent, false));
+        return new ViewHolder(
+                SectionItemBinding.inflate(
+                        LayoutInflater.from(parent.getContext()),
+                        parent, false));
     }
 
     @Override
@@ -32,30 +35,45 @@ public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectio
 
         holder.mItem = mValues.get(position);
 
-        // Section name
         holder.mContentView.setText(holder.mItem.content);
 
-        // Section icon
         switch (holder.mItem.id) {
+
             case "1":
-                holder.mIconSection.setImageResource(R.drawable.sections_1);
+                holder.mIconSection.setImageResource(
+                        R.drawable.sections_1);
                 break;
 
             case "2":
-                holder.mIconSection.setImageResource(R.drawable.sections_2);
+                holder.mIconSection.setImageResource(
+                        R.drawable.sections_2);
                 break;
 
             case "3":
-                holder.mIconSection.setImageResource(R.drawable.sections_3);
+                holder.mIconSection.setImageResource(
+                        R.drawable.sections_3);
                 break;
         }
 
-        // Section level
         if (holder.mItem.level == 100.0) {
-            holder.mIconLevel.setImageResource(R.drawable.happy_face);
+
+            holder.mIconLevel.setImageResource(
+                    R.drawable.happy_face);
+
         } else {
-            holder.mIconLevel.setImageResource(R.drawable.sad_face);
+
+            holder.mIconLevel.setImageResource(
+                    R.drawable.sad_face);
         }
+
+        // Exercise 8.6 - Open ObjectivesActivity
+        holder.itemView.setOnClickListener(v -> {
+
+            SectionsActivity activity =
+                    (SectionsActivity) v.getContext();
+
+            activity.OpenObjectives(holder.mItem.id);
+        });
     }
 
     @Override
@@ -81,7 +99,8 @@ public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectio
 
         @Override
         public String toString() {
-            return super.toString() + " '" + mContentView.getText() + "'";
+            return super.toString() + " '" +
+                    mContentView.getText() + "'";
         }
     }
 }
