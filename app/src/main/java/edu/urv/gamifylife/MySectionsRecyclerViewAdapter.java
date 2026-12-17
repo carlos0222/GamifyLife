@@ -3,39 +3,59 @@ package edu.urv.gamifylife;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.ImageView;
 
-import edu.urv.gamifylife.placeholder.PlaceholderContent.PlaceholderItem;
+import edu.urv.gamifylife.model.ModSection;
 import edu.urv.gamifylife.databinding.SectionItemBinding;
 
 import java.util.List;
 
-/**
- * {@link RecyclerView.Adapter} that can display a {@link PlaceholderItem}.
- * TODO: Replace the implementation with code for your data type.
- */
 public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectionsRecyclerViewAdapter.ViewHolder> {
 
-    private final List<PlaceholderItem> mValues;
+    private final List<ModSection> mValues;
 
-    public MySectionsRecyclerViewAdapter(List<PlaceholderItem> items) {
+    public MySectionsRecyclerViewAdapter(List<ModSection> items) {
         mValues = items;
     }
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
 
-        return new ViewHolder(SectionItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
-
+        return new ViewHolder(SectionItemBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false));
     }
 
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
+
         holder.mItem = mValues.get(position);
-        holder.mIdView.setText(mValues.get(position).id);
-        holder.mContentView.setText(mValues.get(position).content);
+
+        // Section name
+        holder.mContentView.setText(holder.mItem.content);
+
+        // Section icon
+        switch (holder.mItem.id) {
+            case "1":
+                holder.mIconSection.setImageResource(R.drawable.sections_1);
+                break;
+
+            case "2":
+                holder.mIconSection.setImageResource(R.drawable.sections_2);
+                break;
+
+            case "3":
+                holder.mIconSection.setImageResource(R.drawable.sections_3);
+                break;
+        }
+
+        // Section level
+        if (holder.mItem.level == 100.0) {
+            holder.mIconLevel.setImageResource(R.drawable.happy_face);
+        } else {
+            holder.mIconLevel.setImageResource(R.drawable.sad_face);
+        }
     }
 
     @Override
@@ -44,14 +64,19 @@ public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectio
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        public final TextView mIdView;
+
         public final TextView mContentView;
-        public PlaceholderItem mItem;
+        public final ImageView mIconSection;
+        public final ImageView mIconLevel;
+
+        public ModSection mItem;
 
         public ViewHolder(SectionItemBinding binding) {
             super(binding.getRoot());
-            mIdView = binding.itemNumber;
+
             mContentView = binding.content;
+            mIconSection = binding.iconSection;
+            mIconLevel = binding.iconLevel;
         }
 
         @Override

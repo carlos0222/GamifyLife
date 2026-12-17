@@ -12,26 +12,20 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import edu.urv.gamifylife.placeholder.PlaceholderContent;
+import edu.urv.gamifylife.model.DataSource;
+import edu.urv.gamifylife.model.DataSourceFactory;
 
-/**
- * A fragment representing a list of Items.
- */
 public class SectionsFragment extends Fragment {
 
-    // TODO: Customize parameter argument names
     private static final String ARG_COLUMN_COUNT = "column-count";
-    // TODO: Customize parameters
+
     private int mColumnCount = 1;
 
-    /**
-     * Mandatory empty constructor for the fragment manager to instantiate the
-     * fragment (e.g. upon screen orientation changes).
-     */
+    private DataSource dataSource;
+
     public SectionsFragment() {
     }
 
-    // TODO: Customize parameter initialization
     @SuppressWarnings("unused")
     public static SectionsFragment newInstance(int columnCount) {
         SectionsFragment fragment = new SectionsFragment();
@@ -48,24 +42,41 @@ public class SectionsFragment extends Fragment {
         if (getArguments() != null) {
             mColumnCount = getArguments().getInt(ARG_COLUMN_COUNT);
         }
+
+        // Obtain the data source using the Factory
+        dataSource = DataSourceFactory.getDataSource(
+                DataSource.DataSourceType.HARDCODED);
+
+        // Load the model
+        dataSource.loadModel();
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.sections_item_list, container, false);
 
-        // Set the adapter
+        View view = inflater.inflate(
+                R.layout.sections_item_list, container, false);
+
         if (view instanceof RecyclerView) {
+
             Context context = view.getContext();
             RecyclerView recyclerView = (RecyclerView) view;
+
             if (mColumnCount <= 1) {
-                recyclerView.setLayoutManager(new LinearLayoutManager(context));
+                recyclerView.setLayoutManager(
+                        new LinearLayoutManager(context));
             } else {
-                recyclerView.setLayoutManager(new GridLayoutManager(context, mColumnCount));
+                recyclerView.setLayoutManager(
+                        new GridLayoutManager(context, mColumnCount));
             }
-            recyclerView.setAdapter(new MySectionsRecyclerViewAdapter(PlaceholderContent.ITEMS));
+
+            // Display the sections from the model
+            recyclerView.setAdapter(
+                    new MySectionsRecyclerViewAdapter(
+                            dataSource.getSections()));
         }
+
         return view;
     }
 }
