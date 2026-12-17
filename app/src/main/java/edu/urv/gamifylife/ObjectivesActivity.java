@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -13,17 +14,19 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class ObjectivesActivity extends AppCompatActivity {
 
-    private String section_id;
+    public String section_id = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        section_id = getIntent().getStringExtra("id");
+
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_objectives);
 
         ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.main), (v, insets) -> {
+                findViewById(R.id.objectivesContent), (v, insets) -> {
 
                     Insets systemBars = insets.getInsets(
                             WindowInsetsCompat.Type.systemBars());
@@ -34,10 +37,23 @@ public class ObjectivesActivity extends AppCompatActivity {
                     return insets;
                 });
 
-        // Exercise 8.7.2 - Receive the section ID
-        section_id = getIntent().getStringExtra("id");
+        // Change background
+        ImageView back = findViewById(R.id.background_objectives);
 
-        // Exercise 8.7.3 - Return the result
+        if ("1".equals(section_id)) {
+
+            back.setImageResource(R.drawable.back_health);
+
+        } else if ("2".equals(section_id)) {
+
+            back.setImageResource(R.drawable.back_work);
+
+        } else {
+
+            back.setImageResource(R.drawable.back_social);
+        }
+
+        // Exit button
         Button btnExit = findViewById(R.id.btnExit);
 
         btnExit.setOnClickListener(v -> {

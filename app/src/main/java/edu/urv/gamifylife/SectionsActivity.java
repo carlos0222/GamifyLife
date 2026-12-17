@@ -11,6 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import edu.urv.gamifylife.model.DataSource;
 
@@ -37,7 +38,6 @@ public class SectionsActivity extends AppCompatActivity {
                     return insets;
                 });
 
-        // Exercise 8.4 - Register the launcher
         activityResultLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -49,13 +49,32 @@ public class SectionsActivity extends AppCompatActivity {
                                 result.getData().getStringExtra("id");
 
                         double level =
-                                DataSource.getInstance().Recalculate(section_id);
+                                DataSource.getInstance()
+                                        .Recalculate(section_id);
+
+                        // Exercise 9 - Refresh sections
+                        SectionsFragment fragment =
+                                (SectionsFragment) getSupportFragmentManager()
+                                        .findFragmentById(
+                                                R.id.fragmentContainerView);
+
+                        if (fragment != null
+                                && fragment.getView() instanceof RecyclerView) {
+
+                            RecyclerView recyclerView =
+                                    (RecyclerView) fragment.getView();
+
+                            if (recyclerView.getAdapter() != null) {
+
+                                recyclerView.getAdapter()
+                                        .notifyDataSetChanged();
+                            }
+                        }
                     }
                 }
         );
     }
 
-    // Exercise 8.5 - Open ObjectivesActivity
     public void OpenObjectives(String section_id) {
 
         Intent intent = new Intent(
