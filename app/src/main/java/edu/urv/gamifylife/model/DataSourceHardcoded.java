@@ -26,6 +26,22 @@ public class DataSourceHardcoded extends DataSource{
             sec.objectives.add(o);
             o = new ModObjective("103","Drink water", ModObjective.ObjType.YES_NO,0.0,0,0,false);
             sec.objectives.add(o);
+        } else if(sec.id.equals("2")){
+            sec.objectives = new ArrayList<ModObjective>();
+            ModObjective o = new ModObjective("201","Complete priority task", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+            o = new ModObjective("202","Focused work (minutes)", ModObjective.ObjType.NUMBER,0.0,0,120,false);
+            sec.objectives.add(o);
+            o = new ModObjective("203","Review tomorrow's plan", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+        } else if(sec.id.equals("3")){
+            sec.objectives = new ArrayList<ModObjective>();
+            ModObjective o = new ModObjective("301","Contact a friend or relative", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+            o = new ModObjective("302","Quality time (minutes)", ModObjective.ObjType.NUMBER,0.0,0,60,false);
+            sec.objectives.add(o);
+            o = new ModObjective("303","Share a meal", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
         }
     }
 

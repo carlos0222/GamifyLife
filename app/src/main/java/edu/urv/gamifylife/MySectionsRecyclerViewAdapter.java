@@ -7,6 +7,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.cardview.widget.CardView;
+
 import edu.urv.gamifylife.databinding.SectionItemBinding;
 import edu.urv.gamifylife.model.ModSection;
 
@@ -16,9 +18,12 @@ public class MySectionsRecyclerViewAdapter
         extends RecyclerView.Adapter<MySectionsRecyclerViewAdapter.ViewHolder> {
 
     private final List<ModSection> mValues;
+    private final SectionsActivity activity;
 
-    public MySectionsRecyclerViewAdapter(List<ModSection> items) {
+    public MySectionsRecyclerViewAdapter(
+            List<ModSection> items, SectionsActivity activity) {
         mValues = items;
+        this.activity = activity;
     }
 
     @Override
@@ -67,13 +72,8 @@ public class MySectionsRecyclerViewAdapter
         }
 
         // Exercise 8.6 - Open ObjectivesActivity
-        holder.itemView.setOnClickListener(v -> {
-
-            SectionsActivity activity =
-                    (SectionsActivity) v.getContext();
-
-            activity.OpenObjectives(holder.mItem.id);
-        });
+        holder.mCardView.setOnClickListener(
+                v -> activity.OpenObjectives(holder.mItem.id));
     }
 
     @Override
@@ -86,6 +86,7 @@ public class MySectionsRecyclerViewAdapter
         public final TextView mContentView;
         public final ImageView mIconSection;
         public final ImageView mIconLevel;
+        public final CardView mCardView;
 
         public ModSection mItem;
 
@@ -95,6 +96,7 @@ public class MySectionsRecyclerViewAdapter
             mContentView = binding.content;
             mIconSection = binding.iconSection;
             mIconLevel = binding.iconLevel;
+            mCardView = binding.cardView;
         }
 
         @Override

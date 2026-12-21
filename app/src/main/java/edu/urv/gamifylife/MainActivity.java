@@ -13,11 +13,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import edu.urv.gamifylife.model.DataSource;
+import edu.urv.gamifylife.model.DataSourceFactory;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        DataSource data = DataSourceFactory.getDataSource(
+                DataSource.DataSourceType.HARDCODED);
+        data.loadModel();
 
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">GamifyLife</string>
+    <string name="objective_value_invalid">Enter a valid whole number</string>
 </resources>

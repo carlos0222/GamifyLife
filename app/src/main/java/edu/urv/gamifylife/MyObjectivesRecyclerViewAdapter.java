@@ -94,14 +94,18 @@ public class MyObjectivesRecyclerViewAdapter
                 if (value.trim().isEmpty()) {
 
                     holder.mItem.act_value = 0;
+                    holder.mText.setError(null);
 
                 } else {
 
                     try {
                         holder.mItem.act_value =
                                 Integer.parseInt(value);
+                        holder.mText.setError(null);
                     } catch (NumberFormatException e) {
-                        // Ignore invalid numeric values
+                        holder.mText.setError(
+                                activity.getString(
+                                        R.string.objective_value_invalid));
                     }
                 }
             }

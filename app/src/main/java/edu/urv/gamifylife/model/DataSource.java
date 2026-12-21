@@ -29,6 +29,15 @@ public abstract class DataSource {
     public double Recalculate(String section_id)
     {
         ModSection s = getSection(section_id);
+        if (s == null) {
+            throw new IllegalArgumentException(
+                    "Unknown section id: " + section_id);
+        }
+
+        if (s.objectives.isEmpty()) {
+            s.level = 0.0;
+            return s.level;
+        }
 
         int num_ok = 0;
         for (ModObjective o : s.objectives) {

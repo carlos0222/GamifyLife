@@ -13,15 +13,12 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import edu.urv.gamifylife.model.DataSource;
-import edu.urv.gamifylife.model.DataSourceFactory;
 
 public class SectionsFragment extends Fragment {
 
     private static final String ARG_COLUMN_COUNT = "column-count";
 
     private int mColumnCount = 1;
-
-    private DataSource dataSource;
 
     public SectionsFragment() {
     }
@@ -43,12 +40,6 @@ public class SectionsFragment extends Fragment {
             mColumnCount = getArguments().getInt(ARG_COLUMN_COUNT);
         }
 
-        // Obtain the data source using the Factory
-        dataSource = DataSourceFactory.getDataSource(
-                DataSource.DataSourceType.HARDCODED);
-
-        // Load the model
-        dataSource.loadModel();
     }
 
     @Override
@@ -71,10 +62,11 @@ public class SectionsFragment extends Fragment {
                         new GridLayoutManager(context, mColumnCount));
             }
 
-            // Display the sections from the model
+            // Display the sections initialized by MainActivity.
             recyclerView.setAdapter(
                     new MySectionsRecyclerViewAdapter(
-                            dataSource.getSections()));
+                            DataSource.getInstance().getSections(),
+                            (SectionsActivity) getActivity()));
         }
 
         return view;
